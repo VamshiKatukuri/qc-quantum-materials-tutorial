@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-on quantum circuits · tutorial</title>
+<meta name="description" content="Step-by-step instructions for the hands-on circuits in Quirk and the IBM qubit data.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Quantum Computing <span aria-hidden="true">&amp;</span><span class="vh"> and </span> Quantum Materials</a>
+    <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="notes.html">Lecture notes</a></li><li><a href="slides.html">Slides</a></li><li><a href="index.html#hands-on">Hands-on</a></li></ul></nav>
+  </div>
+</header>
+<main id="main" class="wrap paper">
+<h1>Hands-on quantum circuits in the browser</h1>
+<p>This sheet goes with the lecture notes (<a href="notes.html">web</a>, <a href="lecture-notes.pdf">PDF</a>). The physics behind Exercise 1 is in <a href="notes.html#sec:dimer">Sec. VI</a> (the Heisenberg dimer), behind Exercise 2 in <a href="notes.html#sec:qec">Sec. IV</a> (error correction), and behind stretch goal B in <a href="notes.html#sec:simulation-C">Sec. V C</a> (Trotter evolution).</p>
+<h2>Tools</h2>
+<ul>
+<li><strong>Quirk</strong> (<a href="https://algassert.com/quirk">algassert.com/quirk</a>) is a drag-and-drop circuit simulator in the browser. It needs no login and no installation, and it shows amplitudes, probabilities and Bloch vectors while you edit. This is the main tool. Use a laptop or tablet, because a phone screen is small for it.</li>
+<li><strong>IBM Quantum Composer</strong> (<a href="https://quantum.cloud.ibm.com">quantum.cloud.ibm.com</a>) is optional and runs the same circuits on real hardware. It needs a free account. Register before the session, since sign-up during it is slow.</li>
+<li><strong>Pen and paper.</strong> Every step below can be done by hand if the network is down.</li>
+</ul>
+<h2>Exercise 1. Prepare the singlet of the Heisenberg dimer</h2>
+<p>Two spins with H = J <strong>S</strong>₁·<strong>S</strong>₂ (J &gt; 0) have the singlet (|01⟩ − |10⟩)/√2 as ground state, with energy −3J/4.</p>
+<p>The variational circuit acts on qubits q1 and q2, both starting in |0⟩. It applies X to q2, then R<sub>y</sub>(θ) to q1, then a CNOT with control q1 and target q2. The result is cos(θ/2)|01⟩ + sin(θ/2)|10⟩, with energy E(θ) = (J/4)(−1 + 2 sin θ). The minimum, at θ = −π/2, is the singlet. In Quirk we make R<sub>y</sub>(−π/2)|0⟩ = (|0⟩ − |1⟩)/√2 with X followed by H, which gives exactly this state with real amplitudes.</p>
+<p><strong><a href="https://algassert.com/quirk#circuit=%7B%22cols%22%3A%5B%5B%22X%22%2C%22X%22%5D%2C%5B%22H%22%5D%2C%5B%22%E2%80%A2%22%2C%22X%22%5D%5D%7D">Open the finished circuit in Quirk</a></strong>, or build it yourself.</p>
+<ol>
+<li>Open <a href="https://algassert.com/quirk">algassert.com/quirk</a>. Use the top two wires as q1 and q2.</li>
+<li>Drag an <strong>X</strong> gate onto both q1 and q2.</li>
+<li>Drag <strong>H</strong> onto q1, in a later column. H X|0⟩ = H|1⟩ = (|0⟩ − |1⟩)/√2, the same state as R<sub>y</sub>(−π/2)|0⟩, so this sets θ = −π/2.</li>
+<li>In the next column, put a <strong>control dot</strong> (•) on q1 and an <strong>X</strong> on q2. Together they form the CNOT.</li>
+<li>Read the amplitude display at the right edge. Two basis states have amplitudes ±0.707, with opposite signs, and all others are zero. That is the singlet. Quirk writes the top wire last in its kets, so hovering shows |01⟩ with −0.707 and |10⟩ with +0.707. With q1 written first, as in our notes, |10⟩ becomes |01⟩ and the state is exactly (|01⟩ − |10⟩)/√2, the singlet.</li>
+<li>Sweep θ. Remove the X and H from q1 and put <strong>Y^t</strong>, a time-varying gate, on q1 instead. Quirk's Y^t equals R<sub>y</sub>(πt) up to a global phase, so as t runs from 0 to 1, θ runs from 0 to π and the amplitudes move between |01⟩ and |10⟩. The global phase turns the phase dials in the display but changes no probability.</li>
+<li>Measure the energy. Restore X and H on q1 and add a probability display after the CNOT. ⟨Z₁Z₂⟩ = P(00) + P(11) − P(01) − P(10). For ⟨X₁X₂⟩, put <strong>H</strong> on both wires before the display. For ⟨Y₁Y₂⟩, put <strong>Z^-½</strong> (that is S†) and then <strong>H</strong> on both wires. Combine the three into E = (J/4)(⟨X₁X₂⟩ + ⟨Y₁Y₂⟩ + ⟨Z₁Z₂⟩). For the singlet all three parities are −1, so E = −3J/4.</li>
+</ol>
+<h2>Exercise 2. The three-qubit bit-flip code</h2>
+<p>The circuit uses five wires, the data qubits q1, q2, q3 and two ancillas. It prepares a state on q1, spreads it over q2 and q3 with CNOTs, applies an X error to q2, measures the two parities Z₁Z₂ and Z₂Z₃ into the ancillas and corrects.</p>
+<p><strong><a href="https://algassert.com/quirk#circuit=%7B%22cols%22%3A%5B%5B%22Y%5E%C2%BC%22%5D%2C%5B%22Bloch%22%5D%2C%5B%22%E2%80%A2%22%2C%22X%22%5D%2C%5B%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B1%2C%22X%22%5D%2C%5B%22%E2%80%A2%22%2C1%2C1%2C%22X%22%5D%2C%5B1%2C%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B1%2C%22%E2%80%A2%22%2C1%2C1%2C%22X%22%5D%2C%5B1%2C1%2C%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B1%2C1%2C1%2C%22Measure%22%2C%22Measure%22%5D%2C%5B1%2C%22X%22%2C1%2C%22%E2%80%A2%22%2C%22%E2%80%A2%22%5D%2C%5B%22X%22%2C1%2C1%2C%22%E2%80%A2%22%2C%22%E2%97%A6%22%5D%2C%5B1%2C1%2C%22X%22%2C%22%E2%97%A6%22%2C%22%E2%80%A2%22%5D%2C%5B%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B%22%E2%80%A2%22%2C%22X%22%5D%2C%5B%22Bloch%22%5D%5D%7D">Open the circuit in Quirk</a></strong></p>
+<ol>
+<li>Compare the Bloch sphere at the start and at the end. The state comes back.</li>
+<li>Read the syndrome on the ancillas. Which qubit does it point to? Compare with Table II of the notes.</li>
+<li>Move the X error to q1 or q3. How does the syndrome change? Is the state still restored?</li>
+<li>Put X errors on two qubits. What goes wrong, and why does it happen with probability about 3p²?</li>
+</ol>
+<h2>Stretch goals</h2>
+<p><strong>A. Build the bit-flip code yourself</strong> with the wires q1, q2, q3, a1 and a2.</p>
+<ol>
+<li>Prepare any state on q1, for example H and then T, and add a Bloch-sphere display.</li>
+<li>Encode with CNOT q1 → q2 and CNOT q1 → q3.</li>
+<li>Inject an error, X on q2.</li>
+<li>Extract the syndrome. CNOT q1 → a1 and CNOT q2 → a1 put the parity Z₁Z₂ into a1, and CNOT q2 → a2 and CNOT q3 → a2 put Z₂Z₃ into a2.</li>
+<li>Correct with controlled gates instead of measurement. Apply X on q1 controlled on a1 = 1 and a2 = 0 (Quirk's anti-control ◦), X on q2 controlled on a1 = 1 and a2 = 1, and X on q3 controlled on a1 = 0 and a2 = 1.</li>
+<li>Decode with the two CNOTs in reverse order and check that the Bloch vector of q1 matches the one from step 1.</li>
+</ol>
+<p><strong>B. One Trotter step of the three-spin transverse-field Ising model,</strong> H = −J(Z₁Z₂ + Z₂Z₃) − h(X₁ + X₂ + X₃), with time step δ.</p>
+<ol>
+<li>For each bond (1,2) and (2,3), apply a CNOT, then R<sub>z</sub>(−2Jδ) on the second qubit, then a CNOT. This applies e<sup>iJδ ZZ</sup> (Eq. 22 of the notes).</li>
+<li>Then apply R<sub>x</sub>(−2hδ) on every qubit, which gives e<sup>ihδ X</sup>.</li>
+<li>Start from |000⟩, repeat the step a few times, and watch ⟨Z⟩ on each spin oscillate as the field tips the spins. Compare one step of size 2δ with two steps of size δ to see the Trotter error of Eq. (21).</li>
+</ol>
+<h2>Real hardware. T₁ and T₂* of IBM qubits</h2>
+<p>Slide 10 shows T₁ and Ramsey data measured on four qubits of the IBM Heron processor <code>ibm_kingston</code> on 20 December 2026. The script <a href="hands-on/ibm_t1_ramsey.py"><code>ibm_t1_ramsey.py</code></a> runs both experiments, fits them and plots the result.</p>
+<p>To refit the lecture data without an account, install <code>numpy</code>, <code>scipy</code> and <code>matplotlib</code> and run</p>
+<pre><code>python ibm_t1_ramsey.py --data ibm_kingston_2026-12-20.json</code></pre>
+<p>It prints T₁ and T₂* for each qubit and writes <a href="hands-on/ibm_kingston_2026-12-20.png"><code>ibm_kingston_2026-12-20.png</code></a>.</p>
+<p>To measure your own qubits, install <code>qiskit</code> and <code>qiskit-ibm-runtime</code> as well, save your IBM Quantum account once with <code>QiskitRuntimeService.save_account</code>, and run</p>
+<pre><code>python ibm_t1_ramsey.py --backend ibm_kingston</code></pre>
+<p>The four qubits are measured in parallel in one job of about 90 circuits, which takes roughly 50 s of QPU time. Questions to try.</p>
+<ol>
+<li>Is T₂* below 2T₁ for every qubit? Which qubit comes closest?</li>
+<li>Compare your T₁ with IBM's calibration for the same qubit. Run again an hour later. How much does T₁ drift, and why?</li>
+<li>The fitted fringe frequency is not the 20 kHz that was set. What does the difference tell you about the qubit frequency?</li>
+</ol>
+<p>Solutions to the related exercises of the notes (Exercises 4, 7 and 8) are in <a href="notes.html#sec:solutions">Appendix A</a>.</p>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>Vamshi Mohan Katukuri, Fraunhofer IAO. Tutorial for physics students at the Sri Sathya Sai Institute of Higher Learning, Puttaparthi.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Computing and Quantum Materials · tutorial</title>
+<meta name="description" content="Lecture notes, slides with live demonstrations and hands-on exercises for a tutorial for physics students at SSSIHL Puttaparthi.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Quantum Computing <span aria-hidden="true">&amp;</span><span class="vh"> and </span> Quantum Materials</a>
+    <nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="notes.html">Lecture notes</a></li><li><a href="slides.html">Slides</a></li><li><a href="index.html#hands-on">Hands-on</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <p class="kicker">Tutorial · 90 minutes · physics BSc and MSc</p>
+    <h1 id="title">Quantum Computing and Quantum Materials</h1>
+    <p class="lead">How the physics of materials builds quantum computers, protects them from errors, and
+    how quantum computers may one day solve the materials problems that defeat classical ones.</p>
+    <p>Vamshi Mohan Katukuri, Fraunhofer IAO · Sri Sathya Sai Institute of Higher Learning, Puttaparthi</p>
+  </div>
+</section>
+
+<div class="wrap">
+<section aria-labelledby="start">
+  <h2 id="start">Start here</h2>
+  <ul class="cards">
+    <li class="card">
+      <h3><a href="notes.html">Read the lecture notes</a></h3>
+      <p>A self-contained text with derivations, figures, exercises with solutions, and 95 references.
+      Read Secs. I and II before the session.</p>
+      <p class="more"><a href="lecture-notes.pdf" download="QC_QuantumMaterials_lecture_notes.pdf">Download as PDF (23 pages)</a></p>
+    </li>
+    <li class="card">
+      <h3><a href="slides.html">Open the slides</a></h3>
+      <p>35 slides with live demonstrations. Move the sliders and press the buttons.</p>
+      <p class="more"><a href="slides.html" download="QC_QuantumMaterials_slides.html">Download for offline use (1 MB)</a></p>
+    </li>
+    <li class="card">
+      <h3><a href="#hands-on">Try the hands-on</a></h3>
+      <p>Two quantum circuits in the browser. No login and nothing to install.</p>
+      <p class="more"><a href="hands-on.html">Step-by-step sheet</a></p>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="covers">
+  <h2 id="covers">Contents of the lecture notes</h2>
+  <ol class="agenda" style="list-style:none;padding-left:0"><li><a href="notes.html#sec:intro"><strong>I. Introduction</strong></a><br>N spins need 2<sup>N</sup> amplitudes, which is why quantum matter is hard to simulate.</li><li><a href="notes.html#sec:qubits"><strong>II. Qubits and gates</strong></a><br>The Bloch sphere, gates, measurement, entanglement and decoherence.</li><li><a href="notes.html#sec:hardware"><strong>III. Quantum materials as qubit hardware</strong></a><br>Transmons, spin qubits, NV centres, Majorana modes, and how materials limit coherence.</li><li><a href="notes.html#sec:qec"><strong>IV. Quantum error correction as condensed-matter physics</strong></a><br>The toric code as a topological phase, and the threshold as a phase transition.</li><li><a href="notes.html#sec:simulation"><strong>V. Quantum computers for quantum materials</strong></a><br>Model Hamiltonians, Jordan–Wigner, Trotter evolution, phase estimation and resource estimates.</li><li><a href="notes.html#sec:dimer"><strong>VI. The Heisenberg dimer as a worked example</strong></a><br>The singlet ground state on paper and with a one-parameter circuit.</li><li><a href="notes.html#sec:outlook"><strong>VII. Outlook</strong></a><br>Where the field is going.</li></ol>
+</section>
+
+<section aria-labelledby="hands-on" id="hands-on-sec">
+  <h2 id="hands-on">Hands-on circuits in Quirk</h2>
+  <p><a href="https://algassert.com/quirk" rel="noopener">Quirk</a> is a circuit simulator on another website. It shows amplitudes,
+  probabilities and Bloch vectors while you edit. You need a laptop or tablet, because a phone screen is small for it.
+  The <a href="hands-on.html">hands-on sheet</a> has step-by-step instructions and stretch goals.
+  The physics is in <a href="notes.html#sec:dimer">Sec. VI</a> and <a href="notes.html#sec:qec">Sec. IV</a> of the lecture notes.</p>
+
+  <article class="ex" aria-labelledby="ex1">
+    <h3 id="ex1">Exercise 1. Prepare the singlet</h3>
+    <p>Two spins with <i>H</i> = <i>J</i> <b>S</b><sub>1</sub>·<b>S</b><sub>2</sub> (<i>J</i> &gt; 0) have the singlet
+    (|01⟩ − |10⟩)/√2 as ground state, with energy −3<i>J</i>/4. The circuit, on qubits q1 and q2 both starting in |0⟩,
+    applies X to q2, a rotation R<sub>y</sub>(θ) to q1, then a CNOT with control q1 and target q2. It makes cos(θ/2)|01⟩ + sin(θ/2)|10⟩,
+    and θ = −π/2 gives the singlet.</p>
+    <p><a class="button" href="https://algassert.com/quirk#circuit=%7B%22cols%22%3A%5B%5B1%2C%22X%22%5D%2C%5B%22Y%5E-%C2%BD%22%5D%2C%5B%22%E2%80%A2%22%2C%22X%22%5D%5D%7D" rel="noopener">Open the singlet circuit in Quirk</a></p>
+    <ol>
+      <li>Read the amplitudes on the right. Two basis states have ±0.707, with opposite signs.</li>
+      <li>Hover over the cells to see which basis states they are. Quirk puts the top wire in the lowest bit.</li>
+      <li>Replace the gate Y<sup>−½</sup> by Y<sup>t</sup> and watch the amplitudes move between |01⟩ and |10⟩ as θ sweeps.</li>
+    </ol>
+  </article>
+
+  <article class="ex" aria-labelledby="ex2">
+    <h3 id="ex2">Exercise 2. The three-qubit bit-flip code</h3>
+    <p>Three data qubits and two ancillas. The circuit prepares a state on the first qubit, spreads it over the other two with CNOTs,
+    flips the second qubit as an error, measures two parities into the ancillas and corrects the error.</p>
+    <p><a class="button" href="https://algassert.com/quirk#circuit=%7B%22cols%22%3A%5B%5B%22Y%5E%C2%BC%22%5D%2C%5B%22Bloch%22%5D%2C%5B%22%E2%80%A2%22%2C%22X%22%5D%2C%5B%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B1%2C%22X%22%5D%2C%5B%22%E2%80%A2%22%2C1%2C1%2C%22X%22%5D%2C%5B1%2C%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B1%2C%22%E2%80%A2%22%2C1%2C1%2C%22X%22%5D%2C%5B1%2C1%2C%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B1%2C1%2C1%2C%22Measure%22%2C%22Measure%22%5D%2C%5B1%2C%22X%22%2C1%2C%22%E2%80%A2%22%2C%22%E2%80%A2%22%5D%2C%5B%22X%22%2C1%2C1%2C%22%E2%80%A2%22%2C%22%E2%97%A6%22%5D%2C%5B1%2C1%2C%22X%22%2C%22%E2%97%A6%22%2C%22%E2%80%A2%22%5D%2C%5B%22%E2%80%A2%22%2C1%2C%22X%22%5D%2C%5B%22%E2%80%A2%22%2C%22X%22%5D%2C%5B%22Bloch%22%5D%5D%7D" rel="noopener">Open the bit-flip circuit in Quirk</a></p>
+    <ol>
+      <li>Compare the Bloch sphere at the start and at the end. The state comes back.</li>
+      <li>Read the syndrome on the ancillas. Which qubit does it point to?</li>
+      <li>Move the error to the first or third qubit. How does the syndrome change?</li>
+      <li>Put errors on two qubits. What goes wrong, and why does it happen with probability about 3<i>p</i><sup>2</sup>?</li>
+    </ol>
+  </article>
+</section>
+
+<section aria-labelledby="using">
+  <h2 id="using">Using the slides</h2>
+  <dl class="keys">
+    <dt><kbd>→</kbd> <kbd>Space</kbd></dt><dd>next step or slide (some slides build up step by step)</dd>
+    <dt><kbd>←</kbd></dt><dd>previous step or slide</dd>
+    <dt><kbd>F</kbd></dt><dd>full screen</dd>
+    <dt><kbd>Esc</kbd></dt><dd>overview of all slides</dd>
+    <dt><kbd>Tab</kbd></dt><dd>move to the sliders and buttons in a demonstration</dd>
+  </dl>
+  <p>The slides are mostly pictures and live demonstrations. The lecture notes cover the same physics as text, equations and described figures,
+  so they are the version to use with a screen reader or zoom.</p>
+</section>
+
+<section aria-labelledby="reading">
+  <h2 id="reading">Further reading</h2>
+  <p>The lecture notes cite 95 papers, reviews and textbooks, each with a DOI or arXiv link, in the
+  <a href="notes.html#refs-h">reference list</a>. Solutions to the exercises are in <a href="notes.html#sec:solutions">Appendix A</a>.</p>
+</section>
+</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>Vamshi Mohan Katukuri, Fraunhofer IAO. Tutorial for physics students at the Sri Sathya Sai Institute of Higher Learning, Puttaparthi.</p>
+  </div>
+</footer>
+</body>
+</html>
